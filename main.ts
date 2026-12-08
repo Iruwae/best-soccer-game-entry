@@ -3,7 +3,7 @@
 // rebuilds it. Node 22 standard library only; runs twice, same bytes.
 
 import { buildDossier } from './vendor/makefun-game.ts';
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,7 +15,12 @@ if (!existsSync(join(root, 'game', 'index.html'))) {
 }
 if (!existsSync(join(root, 'game'))) throw new Error('game/ is missing');
 
-rmSync(out, { recursive: true, force: true });
+// Clear only the entries inside the output dir, never the dir itself:
+// the grader's /output is a root-owned mount the program (uid 65534)
+// cannot remove, recreate or chmod — rmSync(out) fails with EACCES.
+for (const entry of readdirSync(out)) {
+  rmSync(join(out, entry), { recursive: true, force: true });
+}
 mkdirSync(join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 cpSync(join(root, 'game'), join(out, 'game'), { recursive: true });
