@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thunder Chain Soccer — Ember Athletic vs Harbor City</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a1420; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #dfe8f2; }
+  #wrap { width: 1280px; margin: 0 auto; padding: 12px 0 20px; }
+  canvas { display: block; width: 1280px; height: 720px; background: #14532d;
+    border-radius: 10px; box-shadow: 0 8px 40px rgba(0,0,0,.55); }
+  #help { margin: 10px 4px 0; font-size: 14px; line-height: 1.5; color: #9fb4c8; }
+  #help b { color: #ffd166; }
+  h1 { font-size: 20px; margin: 0 0 8px 4px; letter-spacing: .5px; }
+  h1 span { color: #ffd166; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>THUNDER CHAIN SOCCER <span>— Ember Athletic vs Harbor City</span></h1>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <noscript><p style="color:#f87171">Thunder Chain Soccer needs JavaScript to play.</p></noscript>
+  <p id="help"><b>WASD / arrows</b> move &nbsp;·&nbsp; <b>Space / J</b> pass (or tackle when defending)
+    &nbsp;·&nbsp; <b>hold K or mouse</b> to charge a shot, release to shoot &nbsp;·&nbsp; <b>Shift</b> sprint
+    &nbsp;·&nbsp; <b>R</b> restart after full time. Chain 3 passes to charge a <b>Thunder Shot</b> — faster,
+    curved, and almost unsaveable. 2-minute match; a draw goes to golden goal.</p>
+</div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
